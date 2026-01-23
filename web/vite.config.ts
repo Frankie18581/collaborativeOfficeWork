@@ -1,0 +1,67 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import path from 'path'
+import { ConfigEnv, UserConfig, loadEnv } from 'vite'
+import AutoImport from 'unplugin-auto-import/vite'
+import { svgBuilder } from './src/plugins/svgBuilder'
+import sass from 'sass';
+
+export default defineConfig(({ command, mode }: ConfigEnv): UserConfig => {
+  // 获取环境变量
+  const env = loadEnv(mode, process.cwd())
+  
+  return {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          api: 'modern-compiler',
+          silenceDeprecations: ['legacy-js-api'],
+          additionalData: '@use "@/styles/global.scss" as *;@use "@/styles/variables.scss" as *;@use "@/styles/mixins.scss" as *;',
+
+        },
+      },
+    },
+    plugins: [vue(),svgBuilder('./src/assets/icons/svg/'), AutoImport({
+      imports: [
+        'vue',
+        'vue-router',
+        'pinia'
+      ],
+      dts: 'src/auto-imports.d.ts',
+      // 可以选择是否自动导入 Vue 的组合式 API
+      vueTemplate: true,
+      // 自动导入目录下的模块
+      dirs: [
+        './src/composables',
+        './src/stores'
+      ],
+    })],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, 'src')
+      }
+    },
+    server: {
+    host: '0.0.0.0',
+    port: Number(env.VITE_APP_PORT) || 3000,
+    open: true,
+    // 支持SPA应用的路由刷新
+    historyApiFallback: true,
+    proxy: {
+      '/api/basis-server': {
+        target: "http://localhost:8101/",
+        changeOrigin: true,
+        rewrite: (path) => path.replace("/api/basis-server", ''),
+        configure: (proxy, options) => {
+          proxy.on('proxyReq', (proxyReq, req, res) => {
+            console.log('代理请求:', {
+              target: options.target,
+              path: req.url
+            })
+          })
+        }
+      }
+    }
+  }
+  }
+})
