@@ -23,6 +23,7 @@
 /* 应用主容器 */
 #app {
   height: 100vh;
+  // width:100vw;
   /* overflow: hidden; 允许页面内容滚动 */
   display: flex;
   flex-direction: column;

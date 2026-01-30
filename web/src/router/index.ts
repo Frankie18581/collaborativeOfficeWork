@@ -2,15 +2,31 @@ import {createRouter, createWebHistory, RouteRecordRaw} from 'vue-router'
 import { ElMessage } from 'element-plus';
 // 静态路由
 export const constantRoutes: RouteRecordRaw[] = [
+    // {
+    //     path: "/",
+    //     name: 'index',
+    //     component: () => import("@/views/layout/index.vue"),
+    //     meta: {
+    //         title: '首页'
+    //     },
+    //     children: []
+    // }
     {
-        path: "/",
-        name: 'index',
+        path:"/",
         component: () => import("@/views/layout/index.vue"),
-        meta: {
-            title: '首页'
-        },
-        children: []
-    }
+        redirect: '/dashboard', 
+        children: [
+            {
+                path: 'dashboard', 
+                name: 'Dashboard',
+                // 加载到layout/index.vue 里的 <router-view> 中
+                component: () => import("@/views/dashboard/index.vue"), 
+                meta: {
+                    title: '首页' // 页面标题
+                }
+            },
+        ]
+    },
 ];
 
 /**

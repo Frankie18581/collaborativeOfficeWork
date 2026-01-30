@@ -6,13 +6,14 @@ server:
 spring:
   application:
     name: collaborative-office-work
-  
+
   # 数据源配置
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://118.89.190.226:3306/collaborative_office?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true&autoReconnect=true
     username: kwkj
     password: kw@123456..
+
     hikari:
       minimum-idle: 5
       maximum-pool-size: 20

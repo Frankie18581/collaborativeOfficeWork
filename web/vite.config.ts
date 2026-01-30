@@ -46,7 +46,7 @@ export default defineConfig(({ command, mode }: ConfigEnv): UserConfig => {
     port: Number(env.VITE_APP_PORT) || 3000,
     open: true,
     // 支持SPA应用的路由刷新
-    historyApiFallback: true,
+    //historyApiFallback: true,  修改：删除
     proxy: {
       '/api/basis-server': {
         target: "http://localhost:8101/",
@@ -60,7 +60,16 @@ export default defineConfig(({ command, mode }: ConfigEnv): UserConfig => {
             })
           })
         }
-      }
+      },
+
+      // 匹配所有以 /api/todo 开头的请求
+      '/api/todo': {
+        target: "http://localhost:8086", 
+        changeOrigin: true,
+        configure: (proxy,option)=>{
+          //console.log('Todo代理请求：',{target:option.target,path:req.url})
+        }
+      }//修改：增加
     }
   }
   }

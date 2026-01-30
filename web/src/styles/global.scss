@@ -328,6 +328,8 @@
   flex-direction: column;
   min-height: 100vh;
   background-color: var(--background);
+  //修改：添加
+  overflow: hidden;
   
   .layout-body {
     display: flex;
@@ -342,6 +344,8 @@
     margin-left: $menu-width;
     min-height: calc(100vh - $header-height);
     transition: margin-left 0.3s ease;
+    //修改：添加
+    overflow: hidden;
   }
   
   .main-wrapper {
@@ -368,7 +372,7 @@
 .admin-header {
   position: fixed;
   top: 0;
-  left: 0;
+  //left: 0;修改
   right: 0;
   z-index: 1000;
   height: $header-height;
@@ -379,6 +383,12 @@
   background-color: var(--surface);
   border-bottom: 1px solid var(--border-color);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  //修改---
+  left: $menu-width; 
+  width: auto; //自动计算宽度 (right - left)
+  transition: left 0.3s ease, width 0.3s ease;
+  //修改---
   
   .header-left {
     display: flex;
@@ -387,7 +397,7 @@
   }
   
   .header-center {
-    flex: 1;
+    //flex: 1; 修改：删除
     max-width: 400px;
     margin: 0 20px;
   }
@@ -473,7 +483,9 @@
   background-color: var(--surface);
   border-right: 1px solid var(--border-color);
   transition: width 0.3s ease;
-  z-index: 999;
+  //z-index: 999; 修改
+  z-index:1001;//修改
+  top:0;//修改
   
   &.is-collapsed {
     width: $menu-collapsed-width;
@@ -544,11 +556,22 @@
   padding: 0 20px;
   background-color: var(--surface);
   border-top: 1px solid var(--border-color);
+
+  //修改---
+  left: $menu-width; 
+  width: auto;
+  transition: left 0.3s ease, width 0.3s ease;
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index:1000;
+  justify-content: center;
+  //修改---
   
   .footer-content {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    //justify-content: space-between; //修改：删除
     width: 100%;
     max-width: 1200px;
   }
@@ -600,35 +623,54 @@
 
 
 @media (max-width: 768px) {
-  .admin-layout {
-    .layout-main {
-      margin-left: 0;
-    }
-    
-    &.is-collapsed {
-      .layout-main {
-        margin-left: 0;
-      }
-    }
+  //修改---
+  .admin-header{
+    left: 0;
+    width: 100%;
+    .header-center { display: none; }
+    .username { display: none; }
   }
-  
-  .admin-menu {
+   .admin-menu {
     transform: translateX(-100%);
     
-    &.is-collapsed,
     &.is-open {
       transform: translateX(0);
     }
   }
-  
-  .admin-header {
-    .header-center {
-      display: none;
+  //修改---
+
+
+  .admin-layout {
+    .layout-main {
+      margin-left: 0;
     }
-    
-    .username {
-      display: none;
-    }
+    //修改：
+    // &.is-collapsed {
+    //   .layout-main {
+    //     margin-left: 0;
+    //   }
+    // }
   }
+  //修改---
+  // .admin-menu {
+  //   transform: translateX(-100%);
+    
+  //   &.is-collapsed,
+  //   &.is-open {
+  //     transform: translateX(0);
+  //   }
+  // }
+  
+  
+  // .admin-header {
+  //   .header-center {
+  //     display: none;
+  //   }
+    
+  //   .username {
+  //     display: none;
+  //   }
+  // }
+  //修改---
 }
 
