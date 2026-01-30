@@ -59,4 +59,8 @@ public abstract class BaseController {
 		}
 		return null;
 	}*/
+
+	protected Long getUserId(){
+		return 1L;
+	}
 }

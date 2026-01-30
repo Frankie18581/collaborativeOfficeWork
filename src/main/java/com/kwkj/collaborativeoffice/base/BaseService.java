@@ -13,6 +13,7 @@ import org.springframework.util.ObjectUtils;
 import org.springframework.util.StringUtils;
 
 
+import java.lang.reflect.Constructor;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -68,30 +69,82 @@ public class BaseService<M extends BaseDao<T>, T> extends ServiceImpl<M, T> {
     }
 
     /**
-     * 复制对象属性
+     * 将可变对象数组转换成对象List
+     *
+     * @param sourceObject 可变对象数组
+     * @return 对象List
      */
-    protected <S, T> T copyProperties(S source, Class<T> targetClass) {
-        if (source == null) {
-            return null;
+    protected <V> List<V> objectsToList(V... sourceObject)  {
+        List<V> list = new ArrayList<>();
+        if (sourceObject == null) {
+            return list;
         }
-        try {
-            T target = targetClass.getDeclaredConstructor().newInstance();
-            BeanUtils.copyProperties(source, target);
-            return target;
-        } catch (Exception e) {
-            throw new RuntimeException("对象复制失败", e);
-        }
+        list.addAll(Arrays.asList(sourceObject));
+        return list;
     }
 
     /**
-     * 复制对象列表
+     * 源Page转换为目标对象Page
+     *
+     * @param targetClass 目标对象类
+     * @param sourcePage 源Page
+     * @return 目标Page
      */
-    protected <S, T> List<T> copyPropertiesList(List<S> sourceList, Class<T> targetClass) {
-        if (sourceList == null || sourceList.isEmpty()) {
+    public <V> Page<V> toTargetPage(Class<V> targetClass, Page<?> sourcePage) {
+        if (sourcePage == null) {
+            return new Page<>();
+        }
+        Page<V> targetPage = new Page<>();
+        BeanUtils.copyProperties(sourcePage, targetPage);
+        targetPage.setRecords(toTargetList(targetClass, sourcePage.getRecords()));
+        return targetPage;
+    }
+    /**
+     * 源List转换为目标List
+     *
+     * @param targetClass 目标对象类
+     * @param sourceObjectList 源List
+     * @return 目标List
+     */
+    protected <V> List<V> toTargetList(Class<V> targetClass, List<?> sourceObjectList)  {
+        if (ObjectUtils.isEmpty(sourceObjectList) || targetClass == null) {
             return new ArrayList<>();
         }
-        return sourceList.stream()
-                .map(source -> copyProperties(source, targetClass))
-                .collect(Collectors.toList());
+        try {
+            Constructor<V> constructor = targetClass.getConstructor();
+            return sourceObjectList.stream().map(item -> toTargetObject(constructor, item)).collect(Collectors.toList());
+        } catch (NoSuchMethodException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+    /**
+     * 源对象转换为目标对象
+     *
+     * @param targetClass 目标对象类
+     * @param sourceObject 源对象
+     * @return 目标List
+     */
+    protected <V> V toTargetObject(Class<V> targetClass, Object sourceObject)  {
+        if (targetClass == null) {
+            return null;
+        }
+        try {
+            return toTargetObject(targetClass.getConstructor(), sourceObject);
+        } catch (NoSuchMethodException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    protected <V> V toTargetObject(Constructor<V> constructor, Object sourceObject)  {
+        if (constructor == null || sourceObject == null) {
+            return null;
+        }
+        try {
+            V targetObject = constructor.newInstance();
+            BeanUtils.copyProperties(sourceObject, targetObject);
+            return targetObject;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }

@@ -48,10 +48,11 @@ export default defineConfig(({ command, mode }: ConfigEnv): UserConfig => {
     // 支持SPA应用的路由刷新
     //historyApiFallback: true,  修改：删除
     proxy: {
-      '/api/basis-server': {
-        target: "http://localhost:8101/",
+      // 匹配所有以 /api/todo 开头的请求
+      '/api/': {
+        target: "http://localhost:8086", 
         changeOrigin: true,
-        rewrite: (path) => path.replace("/api/basis-server", ''),
+        rewrite: (path) => path.replace("/api", ''),
         configure: (proxy, options) => {
           proxy.on('proxyReq', (proxyReq, req, res) => {
             console.log('代理请求:', {
@@ -60,16 +61,7 @@ export default defineConfig(({ command, mode }: ConfigEnv): UserConfig => {
             })
           })
         }
-      },
-
-      // 匹配所有以 /api/todo 开头的请求
-      '/api/todo': {
-        target: "http://localhost:8086", 
-        changeOrigin: true,
-        configure: (proxy,option)=>{
-          //console.log('Todo代理请求：',{target:option.target,path:req.url})
-        }
-      }//修改：增加
+      }
     }
   }
   }
