@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("t_todo")
+@TableName("t_todo") 
 public class Todo extends BaseBean {
 
     private String title;

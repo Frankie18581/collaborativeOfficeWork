@@ -18,8 +18,8 @@
           </div>
         </div>
         <div class="item-right">
-          <el-tag :type="getPriorityTag(item.priority)" size="small">
-            {{ getPriorityText(item.priority) }}
+          <el-tag :type="item.priorityTagType" size="small">
+            {{ item.priorityLabel }}
           </el-tag>
         </div>
       </div>
@@ -49,15 +49,16 @@ const fetchData = async () => {
   }
 }
 
-const getPriorityText = (p) => {
-  const map = { 1: '高', 2: '中', 3: '低' }
-  return map[p]
-}
+//把业务放到后端了
+// const getPriorityText = (p) => {
+//   const map = { 1: '高', 2: '中', 3: '低' }
+//   return map[p]
+// }
 
-const getPriorityTag = (p) => {
-  const map = { 1: 'danger', 2: 'warning', 3: 'success' }
-  return map[p]
-}
+// const getPriorityTag = (p) => {
+//   const map = { 1: 'danger', 2: 'warning', 3: 'success' }
+//   return map[p]
+// }
 
 onMounted(fetchData)
 </script>

@@ -16,7 +16,7 @@ import java.util.Map;
 /**
  * JWT令牌工具类
  */
-/*@Component*/
+@Component
 public class JwtTokenUtil {
 
     @Value("${jwt.secret:defaultSecretKey}")
