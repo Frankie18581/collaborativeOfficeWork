@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.kwkj.collaborativeoffice.system.sysmenu.mapper.SysSystemMapper">
+<mapper namespace="com.kwkj.collaborativeoffice.mapper.sysmenu.SysSystemMapper">
     <select id="selectListByUserId"
-            resultType="com.kwkj.collaborativeoffice.system.sysmenu.entity.SysSystem">
+            resultType="com.kwkj.collaborativeoffice.bean.entity.sysmenu.SysSystem">
         SELECT SS.*
         FROM sys_system ss
         INNER JOIN sys_role_system srs ON ss.id=srs.system_id

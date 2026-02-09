@@ -20,9 +20,9 @@ router.beforeEach(async(to: RouteLocationNormalized, from: RouteLocationNormaliz
     //获取pinia stores
     const userStore=useUserStore()
     const permissionStore=usePermissionStore()
-
+    debugger
     const hasToken=userStore.token
-    if(hasToken){
+    /* if(hasToken){
         if(to.path==='/login'){
             next({path:'/'})
             NProgress.done()
@@ -58,7 +58,7 @@ router.beforeEach(async(to: RouteLocationNormalized, from: RouteLocationNormaliz
             next(`/login?redirect=${to.path}`)
             NProgress.done()
         }
-    }
+    } */
 })
 
 /**
@@ -78,14 +78,17 @@ function generateRoutesFromPermissions(permissions:SystemItem[]):RouteRecordRaw[
     const recourseMenus=(menus:MenuItem[])=>{
         for(const menu of menus){
             if(menu.routePath){
-                //删————
                 const componentPath = `/src/views${menu.routePath}/index.vue`;
-                const component=viewModules[componentPath]? viewModules[componentPath]:()=>import('@/views/dashboard/index.vue');
-                //删————
+                let routeComponent=viewModules[componentPath];
+                if(!routeComponent){
+                    routeComponent=()=>import('@/views/error/building.vue');
+                }
+
                 const route={
                     path:menu.routePath,
                     name:menu.routePath.replace(/\//g,'-').slice(1), //ex. /supplier/list->supplier-list
-                    component:viewModules[`/src/views${menu.routePath}/index.vue`],
+                    // component:viewModules[`/src/views${menu.routePath}/index.vue`],
+                    component: routeComponent,
                     meta:{
                         title: menu.title,
                         icon: menu.iconKey,
