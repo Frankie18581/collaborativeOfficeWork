@@ -56,6 +56,14 @@ spring:
       max-file-size: 10MB
       max-request-size: 100MB
 
+
+  # flyway
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+
 # MyBatis Plus SQL日志
 logging:
   level:

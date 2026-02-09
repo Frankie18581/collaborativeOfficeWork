@@ -12,8 +12,7 @@ import java.util.Date;
 @Component
 public class MyMetaObjectHandle implements MetaObjectHandler {
     @Override
-    public void insertFill(MetaObject metaObject)
-    {
+    public void insertFill(MetaObject metaObject) {
         //获取当前时间
         Date now=new Date();
         //获取当前登录用户ID
@@ -23,16 +22,14 @@ public class MyMetaObjectHandle implements MetaObjectHandler {
         this.strictInsertFill(metaObject,"createTime",Date.class,now);
         this.strictInsertFill(metaObject,"updateTime",Date.class,now);
 
-        if(currentUserId!=null)
-        {
+        if(currentUserId!=null) {
             this.strictInsertFill(metaObject,"createBy",Long.class,currentUserId);
             this.strictInsertFill(metaObject,"updateBy",Long.class,currentUserId);
         }
     }
 
     @Override
-    public void updateFill(MetaObject metaObject)
-    {
+    public void updateFill(MetaObject metaObject) {
         //只处理updateTime和updateBy
         this.strictUpdateFill(metaObject,"updateTime",Date.class,new Date());
         Authentication auth = SecurityContextUtils.getAuthentication();

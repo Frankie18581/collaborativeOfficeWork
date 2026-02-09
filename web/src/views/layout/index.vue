@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import NavBar from '@/components/NavBar.vue'
 import TopHeader from '@/components/TopHeader.vue'
 import Footer from '@/components/Footer.vue'
+import Sidebar from '@/components/Sidebar/index.vue'
 </script>
 
 <template>
     <div class="admin-layout">
-        <NavBar/>
+        <!-- <NavBar/> -->
+        <Sidebar />
         <TopHeader/>
         
         <div class="layout-main">

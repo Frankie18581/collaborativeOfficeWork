@@ -52,7 +52,7 @@ export default defineConfig(({ command, mode }: ConfigEnv): UserConfig => {
       '/api/': {
         target: "http://localhost:8086", 
         changeOrigin: true,
-        rewrite: (path) => path.replace("/api", ''),
+        // rewrite: (path) => path.replace("/api", ''),
         configure: (proxy, options) => {
           proxy.on('proxyReq', (proxyReq, req, res) => {
             console.log('代理请求:', {

@@ -9,8 +9,7 @@
 </script>
 
 <style scoped lang="scss">
-.admin-footer
-{
+.admin-footer{
     border-top: none !important;
     background-color: #eeee !important; 
 
@@ -19,8 +18,7 @@
     justify-content: center !important;
 
 }
-.footer-content
-{
+.footer-content{
     justify-content: center;
     height: 100%;
     user-select: none;

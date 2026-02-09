@@ -76,8 +76,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-.system-title
-{
+.system-title{
     font-family: "SF UI Text",system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-weight: bold;
     font-size:20px;
@@ -85,15 +84,13 @@ onUnmounted(() => {
     line-height: 30px;
 }
 
-.header-right
-{
+.header-right{
     display:flex;
     align-items: center;
     gap:25px;
 }
 
-.info-item
-{
+.info-item{
     display:flex;
     align-items: center;
     font-size:16px;
@@ -102,13 +99,11 @@ onUnmounted(() => {
     color:#000000;
 }
 
-.header-center
-{
+.header-center{
     justify-content: center;
 }
 
-.dept-select
-{
+.dept-select{
     font-size:16px;
     border-radius:6px;
     width:160px;
@@ -205,8 +200,7 @@ onUnmounted(() => {
     margin: 2px 15px;
 }
 
-.btn-logout
-{
+.btn-logout{
     height:30px;
     width: 60px;
     background-color:#E54F5C;

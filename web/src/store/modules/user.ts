@@ -5,7 +5,8 @@ import Cookies from 'js-cookie'
 
 export const useUserStore = defineStore('user', () => {
   // 状态
-  const token = ref(Cookies.get('access_token') || '')
+  // const token = ref(Cookies.get('access_token') || '')
+  const token=ref<string|null>('mock-token-for-dev'); //只要不为空，路由守卫就放行
   const userInfo = ref({})
 
   // Action: 获取 Token 

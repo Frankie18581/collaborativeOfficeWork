@@ -1,7 +1,8 @@
+debug: true
 spring:
   profiles:
-    # active: dev  # 默认使用开发环境
-    active: local # 修改：使用本地
+    active: dev  # 默认使用开发环境
+    #active: local # 修改：使用本地
 
 # 日志配置
 logging:

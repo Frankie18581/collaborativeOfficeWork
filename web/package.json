@@ -39,6 +39,7 @@
   "devDependencies": {
     "@types/file-saver": "^2.0.7",
     "@types/node": "^18.15.3",
+    "@types/nprogress": "^0.2.3",
     "@types/vue-router": "^2.0.0",
     "@vitejs/plugin-vue": "^4.1.0",
     "@vue/runtime-core": "^3.2.47",

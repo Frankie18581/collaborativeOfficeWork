@@ -10,21 +10,18 @@ import org.springframework.security.core.userdetails.UserDetails;
  */
 public class SecurityContextUtils {
     //获取当前登录用户的Authentication对象
-    public static Authentication getAuthentication()
-    {
+    public static Authentication getAuthentication() {
         return SecurityContextHolder.getContext().getAuthentication();
     }
     //获取当前登录用户的详细信息
-    public static Object getPrincipal()
-    {
+    public static Object getPrincipal() {
         Authentication authentication=getAuthentication();
         if(authentication!=null) return authentication.getPrincipal();
         return null;
     }
 
     //获取用户名
-    public static String getUsername()
-    {
+    public static String getUsername() {
         Object principal=getPrincipal();
         if(principal instanceof UserDetails)
         {
@@ -38,8 +35,7 @@ public class SecurityContextUtils {
     }
 
     //判断用户是否已认证
-    public static boolean isAuthenticated()
-    {
+    public static boolean isAuthenticated() {
         Authentication authentication=getAuthentication();
         return authentication!=null && authentication.isAuthenticated();
     }
