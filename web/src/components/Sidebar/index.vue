@@ -1,16 +1,64 @@
 <script setup lang="ts">
-import MenuContent from './MenuContent.vue';
-import SystemFooter from './SystemFooter.vue';
+//import MenuContent from './MenuContent.vue';
+import SystemMenu from './SystemMenu.vue';
+import { Ref,onMounted } from 'vue';
+import { type SystemItem,type MenuItem, getUserFullPermissions } from '@/api/menu';
+import FunctionMenu from './FunctionMenu.vue';
+import MenuTree from '../common/MenuTree.vue';
+
+// 所有系统
+const systemManageList=ref<SystemItem[]>([]);
+// 当前显示的菜单树
+const sidebarMenus=ref<MenuItem[]>([]);
+// 当前选中的系统ID
+const currentSystemId=ref<number | null>(null);
+
+const treeProps={
+    children:'children',
+    label:'title'
+};
+
+// 默认选第一个系统
+onMounted(async()=>{
+    try{
+        const res=await getUserFullPermissions();
+        if(res.code===200 && res.data?.length>0){
+            systemManageList.value=res.data;
+            handleSystemSelect(res.data[0].id);
+        }
+    }catch(error){
+        console.log("获取目录失败",error);
+    }
+});
+
+// 监听来自SystemMenu子组件的事件
+const handleSystemSelect=(systemId:number)=>{
+    console.log("点击了菜单");
+
+    currentSystemId.value=systemId;
+    // 查找对应系统
+    const targetSystem=systemManageList.value.find(item=>item.id===systemId);
+    sidebarMenus.value=targetSystem?.menuTree||[];
+};
 </script>
 
 <template>
     <div class="nav-bar admin-menu">
         <button class="nav-bar-header menu-header"><span>功能菜单</span></button>
         <main class="menu-scroll menu-content">
-            <menu-content/>
+            <!-- <menu-content/> -->
+            <menu-tree
+            :menu-data="sidebarMenus"
+            :props="treeProps"
+            />
         </main>
         <footer class="menu-footer">
-            <system-footer/>
+            <!-- <system-footer/> -->
+            <system-menu
+            :systems="systemManageList"
+            :current-system-id="currentSystemId"
+            @select-system="handleSystemSelect"
+            />
         </footer>
     </div>
 </template>
@@ -56,7 +104,8 @@ import SystemFooter from './SystemFooter.vue';
 }
 
 .menu-content{
-    margin-top: 3px;
+    padding-top: 3px;
+    padding-left: 5%;
     width: 100%;
 }
 .menu-footer{

@@ -13,6 +13,6 @@ public class TodoDetailVo {
     private String deadline; //格式化后字符串
     private String reminderTime;
     private String priorityLabel; //高中低
-    private String priorityTagType; //success waring等前端样式
+    private String priorityTagType; //success warning等前端样式
 
 }

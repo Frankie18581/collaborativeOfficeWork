@@ -1,16 +1,37 @@
 <script setup lang="ts">
 import {ref} from 'vue'
 import {Document, Folder, FolderOpened} from "@element-plus/icons-vue";
-
+import {type MenuItem } from '@/api/menu';
+import type { PropType } from 'vue';
+import type { TreeNodeData,TreeNode } from 'element-plus';
+import { useRouter } from 'vue-router';
 // 树节点属性映射关系
-const props = defineProps({
-  props: {
-    type: Object,
-    required: true
+// const props = defineProps({
+//   props: {
+//     type: Object,
+//     required: true
+//   },
+//   data: {
+//     type: Array as PropType<MenuItem[]>,
+//     default: () => []
+//   },
+//   color: {
+//     type: String,
+//     default: '#FFFFFF'
+//   },
+//   size: {
+//     type: String,
+//     default: '18px'
+//   }
+// })
+const props=defineProps({
+  props:{
+    type:Object,
+    required:true
   },
-  data: {
-    type: Array,
-    default: () => []
+  menuData:{
+    type:Array as PropType<MenuItem[]>,
+    default:()=>[]
   },
   color: {
     type: String,
@@ -24,44 +45,61 @@ const props = defineProps({
 
 // 定义事件
 const emit = defineEmits(['node-click', 'node-select'])
-
+// 实例化路由器
+const router=useRouter();
 // 树组件引用
 const treeRef = ref(null)
 
 // 跟踪选中的节点
-const selectedNode = ref(null)
-const selectedData = ref(null)
+const selectedNode = ref<TreeNode | null>(null)
+const selectedData = ref<MenuItem | null>(null)
 
 /**
  * 树组件点击事件句柄方法
  * type为1的是页面（可点击），type为0的是菜单（只能展开/收缩）
  */
-const handleNodeClick = (node, data) => {
+// data node self
+const handleNodeClick = (data:MenuItem, node:TreeNode) => {
   // 检查节点的type是否为1（页面）
-  const isPageType = data.data.type === '1'
+  const isPageType = data.type === 1
   if (isPageType) {
     // type为1的页面节点：设置选中节点和触发事件
     selectedNode.value = node
     selectedData.value = data
+    // 路由跳转
+    if(data.routePath){
+      console.log("触发路由逻辑");
+      // 检查是否是外链
+      if(data.routePath.startsWith('http')){
+        window.open(data.routePath,'_blank');
+      }else{
+      // 路由跳转
+        router.push(data.routePath).catch(err=>{
+          console.warn('路由跳转错误：',err);
+        });
+      }
+    }
+
     // 触发事件
     emit('node-click', data ,node)
     emit('node-select', node, data)
   }
-}
+};
 </script>
 
 <template>
   <div class="element-plus-tree">
     <el-tree
         ref="treeRef"
-        :data="props.data"
+        :data="props.menuData"
         :props="props.props"
         :show-checkbox="false"
         :default-expand-all="true"
         :highlight-current="true"
         :expand-on-click-node="true"
         :indent="22"
-        :current-node-key="selectedData?.value?.[props.props.key]"
+        node-key="id"
+        :current-node-key="selectedData?.id"
         @node-click="handleNodeClick"
     >
       <template #default="{ node, data }">

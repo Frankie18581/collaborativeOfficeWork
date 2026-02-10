@@ -22,6 +22,11 @@ export const constantRoutes: RouteRecordRaw[] = [
             },
         ]
     },
+    {
+        path:'/building',
+        name:'Building',
+        component:()=>import('@/views/error/building.vue'),
+    },
 ];
 
 /**
@@ -34,6 +39,39 @@ const router = createRouter({
 });
 
 const whiteList=['/login','404']
+
+// 全局前置守卫
+router.beforeEach(async (to,from,next)=>{
+    const permissionStore=usePermissionStore();
+    const userStore=useUserStore();
+    const hasToken=userStore.token;
+    if(hasToken){
+        if(to.path==='/login'){
+            next({path:'/'});
+        }else{
+            if(permissionStore.isRoutesAdded){
+                next();
+            }else{
+                try {
+                    // 生成路由
+                    const permission=await permissionStore.buildRoutesAction();
+                    next({...to,replace:true});
+                }catch (error){
+                    console.error('Failed to build routes:',error);
+                    userStore.logout();
+                    next(`/login?redirect=${to.path}`);
+                }
+            }
+        }
+    }else{
+        // 没有token
+        if(to.path!=='/login'){
+            next('/login');
+        }else{
+            next();
+        }
+    }
+})
 
 export default router;
 
