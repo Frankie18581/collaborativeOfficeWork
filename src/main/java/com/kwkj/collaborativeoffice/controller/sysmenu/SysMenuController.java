@@ -20,9 +20,9 @@ public class SysMenuController extends BaseController {
     @Resource
     private SysMenuService sysMenuService;
     /**
-     * GET /api/system/menu/user-permissions
+     * GET /api/system/menu/userPermissions
      */
-    @GetMapping("/user-permissions")
+    @GetMapping("/userPermissions")
     public RespBodyObj<List<SystemPermissionVo>> getUserFullPermissions() {
         List<SystemPermissionVo> list=sysMenuService.getUserFullPermissions(getUserId());
         return RespBodyObj.ok(list);
