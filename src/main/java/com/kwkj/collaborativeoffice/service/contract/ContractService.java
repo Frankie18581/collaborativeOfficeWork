@@ -5,7 +5,7 @@ import com.kwkj.collaborativeoffice.bean.vo.contract.ContractDetailVo;
 
 public interface ContractService {
     // 保存或者更新草稿
-    public void saveOrUpdateDraft(ContractSaveDTO dto);
+    public Long saveOrUpdateDraft(ContractSaveDTO dto);
     // 根据 id 获取合同详情
     public ContractDetailVo getContractDetail(Long id);
 }

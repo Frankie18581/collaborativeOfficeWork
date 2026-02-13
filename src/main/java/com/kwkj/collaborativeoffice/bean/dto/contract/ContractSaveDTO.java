@@ -1,8 +1,10 @@
 package com.kwkj.collaborativeoffice.bean.dto.contract;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -29,7 +31,11 @@ public class ContractSaveDTO {
     private BigDecimal totalAmount;
 
     // 开始/结束日期
+    @JsonFormat(pattern = "yyyy-MM-dd",timezone = "GMT+8")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate startDate;
+    @JsonFormat(pattern = "yyyy-MM-dd",timezone = "GMT+8")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate endDate;
 
     // 合同描述
@@ -37,4 +43,8 @@ public class ContractSaveDTO {
     private String description;
 
     // todo:协作者
+
+    // 保存模板的内容
+    private Integer scope;
+    private String categoryCode;
 }

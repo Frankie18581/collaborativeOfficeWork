@@ -16,12 +16,13 @@ public class ContractServiceImpl extends BaseService<ContractMapper, ContractMai
     @Override
     @Transactional(rollbackFor = Exception.class)
     // 保存/更新合同草稿
-    public void saveOrUpdateDraft(ContractSaveDTO dto){
+    public Long saveOrUpdateDraft(ContractSaveDTO dto){
         ContractMain contractMain=new ContractMain();
         // 将 dto 属性拷贝到 entity
         BeanUtils.copyProperties(dto,contractMain);
         // 根据主键id判断是 insert 还是 update
         this.saveOrUpdate(contractMain);
+        return contractMain.getId();
     }
 
     @Override

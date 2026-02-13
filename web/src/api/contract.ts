@@ -18,7 +18,7 @@ export function getContractDetail(id:number){
 }
 
 // 获取左侧模板树
-export function getUserContemplates(scope:number,keyword?:string){
+export function getUserConTemplates(scope:number,keyword?:string){
     return request({
         url:`/api/contract/template/userTemplates`,
         method:'GET',

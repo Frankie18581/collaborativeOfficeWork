@@ -14,5 +14,11 @@ public class TemplateTreeVo {
     private List<TemplateTreeVo> children;
     // 模板使用范围
     private Integer scope;
+    // 模板分类
+    private String categoryCode;
+    // 标识 是文件夹/模板
+    private Boolean isFolder;
+    // 预设内容
+    private String contentJson;
 
 }

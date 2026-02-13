@@ -18,9 +18,9 @@ public class ContractController extends BaseController {
      * 保存合同草稿（新增或更新）
      */
     @PostMapping("/draft")
-    public RespBodyObj<Boolean> saveDraft(@Valid @RequestBody ContractSaveDTO dto){
-        contractService.saveOrUpdateDraft(dto);
-        return RespBodyObj.ok();
+    public RespBodyObj<Long> saveDraft(@Valid @RequestBody ContractSaveDTO dto){
+        Long draftId =contractService.saveOrUpdateDraft(dto);
+        return RespBodyObj.ok(draftId);
     }
 
     /**
