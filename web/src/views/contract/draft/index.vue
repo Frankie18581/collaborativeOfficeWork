@@ -8,10 +8,11 @@ import TemplateSidebar from "./component/TemplateSidebar.vue";
 import ContractBasicForm from "./component/ContractBasicForm.vue";
 import CollaboratorSettings from "./component/CollaboratorSettings.vue";
 import ActionToolbar from "./component/ActionToolbar.vue";
-import {useDictStore} from "@/store/modules/dict";
+// import {useDictStore} from "@/store/modules/dict";
+import {getDictOptions} from "@/api/dict";
 
 const store = useContractStore();
-const dictStore=useDictStore();
+// const dictStore=useDictStore();
 const folders=ref<any[]>([]); // 存放从字典加载的分类
 const saveDialogVisible = ref(false);
 const saving = ref(false);
@@ -26,18 +27,24 @@ const handleSaveAsTemplate=async () => {
     return ElMessage.warning('请先在右侧表单填写合同名称');
   }
 
-  //  从全局字典 Store 获取分类数据
-  const data = await dictStore.getDict('CONTRACT_CATEGORY');
-  folders.value = data || [];
+  //const data = await dictStore.getDict('CONTRACT_CATEGORY');
+  //folders.value = data || [];
 
-  //  初始化弹窗表单值
-  templateForm.name = store.contractForm.contractName;
-  if (folders.value.length > 0) {
-    // 默认选中第一个分类
-    templateForm.category = folders.value[0].dictValue;
+  try {
+    const res = await getDictOptions('CONTRACT_CATEGORY');
+    folders.value = res.data || [];
+
+    //  初始化弹窗表单值
+    templateForm.name = store.contractForm.contractName;
+    if (folders.value.length > 0) {
+      // 默认选中第一个分类
+      templateForm.category = folders.value[0].dictValue;
+    }
+    saveDialogVisible.value = true;
+  }catch (error){
+    console.error("获取字典失败",error);
+    ElMessage.error("获取字典数据失败");
   }
-
-  saveDialogVisible.value = true;
 };
 
 // 确认保存模板

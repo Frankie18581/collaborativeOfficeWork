@@ -57,4 +57,8 @@ public class ContractMain extends BaseBean {
     // 合同状态 状态：0-草稿，1-待审批，2-生效
     @TableField("status_code")
     private Integer statusCode;
+
+    // 关联Camunda流程实例ID
+    @TableField("process_instance_id")
+    private String processInstanceId;
 }

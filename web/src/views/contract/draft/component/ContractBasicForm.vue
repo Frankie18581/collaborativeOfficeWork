@@ -1,17 +1,22 @@
 <script setup lang="ts">
 import {storeToRefs} from "pinia";
 import {useContractStore} from "@/store/modules/contract";
-import {useDictStore} from "@/store/modules/dict";
+//import {useDictStore} from "@/store/modules/dict";
+import {getDictOptions} from "@/api/dict";
 
 const contractTypes=ref<any[]>([]); // 存放从字典加载的分类
-const dictStore=useDictStore();
+//const dictStore=useDictStore();
 const store=useContractStore();
 const {contractForm,isEditable}=storeToRefs(store);
 
 onMounted(async ()=>{
-  const res=await dictStore.getDict('CONTRACT_CATEGORY');
-  //console.log('字典数据调试:', res);
-  contractTypes.value=res||[];
+  //const res=await dictStore.getDict('CONTRACT_CATEGORY');
+  try {
+    const res=await getDictOptions('CONTRACT_CATEGORY');
+    contractTypes.value = res.data || [];
+  }catch (error){
+    console.error("加载合同类型失败",error);
+  }
 });
 </script>
 

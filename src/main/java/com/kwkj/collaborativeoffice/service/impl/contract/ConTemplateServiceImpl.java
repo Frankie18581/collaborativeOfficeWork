@@ -89,7 +89,6 @@ public class ConTemplateServiceImpl extends BaseService<ContractTemplateMapper, 
             // 使用固定的虚拟ID -99L 避免冲突
             tree.add(createFolderVo(-99L, "未分类", "NONE", noneChildren));
         }
-        // todo:处理没有分类的模板
         return tree;
     }
 

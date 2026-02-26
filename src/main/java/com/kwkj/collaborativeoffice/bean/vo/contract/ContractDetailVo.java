@@ -20,7 +20,7 @@ public class ContractDetailVo {
     private LocalDate endDate;
     private String description;
 
-    // 状态：0-草稿，1-待审批，2-生效
+    // 状态：0-草稿，1-待审批，2-生效，3-已驳回
     private Integer statusCode;
     // 可能需要：创建人姓名和时间
 }
