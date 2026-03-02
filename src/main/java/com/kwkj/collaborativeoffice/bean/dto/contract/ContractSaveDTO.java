@@ -8,6 +8,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 public class ContractSaveDTO {
@@ -47,4 +48,9 @@ public class ContractSaveDTO {
     // 保存模板的内容
     private Integer scope;
     private String categoryCode;
+
+    // 协作人ID列表
+    private List<Long> collaboratorIds;
+    // 协作人姓名列表
+    private List<String> collaboratorNames;
 }

@@ -4,8 +4,10 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.kwkj.collaborativeoffice.base.BaseService;
 import com.kwkj.collaborativeoffice.bean.dto.contract.ContractApproveDTO;
 import com.kwkj.collaborativeoffice.bean.entity.contract.ContractApprovalRecord;
+import com.kwkj.collaborativeoffice.bean.entity.contract.ContractCollaborator;
 import com.kwkj.collaborativeoffice.bean.entity.contract.ContractMain;
 import com.kwkj.collaborativeoffice.bean.vo.contract.ApprovalPageDetailVo;
+import com.kwkj.collaborativeoffice.bean.vo.contract.CollaboratorVo;
 import com.kwkj.collaborativeoffice.bean.vo.contract.ContractDetailVo;
 import com.kwkj.collaborativeoffice.bean.vo.contract.PendingContractVo;
 import com.kwkj.collaborativeoffice.enums.contract.ApprovalResultEnum;
@@ -14,6 +16,8 @@ import com.kwkj.collaborativeoffice.exception.GlobalException;
 import com.kwkj.collaborativeoffice.mapper.contract.ContractApproveMapper;
 import com.kwkj.collaborativeoffice.mapper.contract.ContractMapper;
 import com.kwkj.collaborativeoffice.service.contract.ContractApproveService;
+import com.kwkj.collaborativeoffice.service.contract.ContractCollaboratorService;
+import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import org.camunda.bpm.engine.RuntimeService;
 import org.camunda.bpm.engine.TaskService;
@@ -33,6 +37,9 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class ContractApproveServiceImpl extends BaseService<ContractApproveMapper, ContractApprovalRecord> implements ContractApproveService {
+    @Resource
+    private ContractCollaboratorService collaboratorService;
+
     // 引入 Camunda 引擎服务
     private final RuntimeService runtimeService;
     private final TaskService taskService;
@@ -130,6 +137,18 @@ public class ContractApproveServiceImpl extends BaseService<ContractApproveMappe
                         .orderByAsc(ContractApprovalRecord::getApprovalTime)
         );
         vo.setApprovalRecords(records);
+
+        // 协作人
+        List<ContractCollaborator> collaborators = collaboratorService.getByContractId(contractId);
+        List<CollaboratorVo> collaboratorVos = collaborators.stream()
+                .map(c -> {
+                    CollaboratorVo cv = new CollaboratorVo();
+                    cv.setId(c.getUserId());
+                    cv.setName(c.getUserName());
+                    return cv;
+                })
+                .collect(Collectors.toList());
+        vo.setCollaborators(collaboratorVos);
         return vo;
     }
 

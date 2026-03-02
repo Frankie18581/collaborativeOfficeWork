@@ -14,4 +14,6 @@ public class ApprovalPageDetailVo {
     // 审批历史记录
     private List<ContractApprovalRecord> approvalRecords;
 
+    // 协作人列表
+    private List<CollaboratorVo> collaborators;
 }

@@ -29,9 +29,43 @@ export function getUserConTemplates(scope:number,keyword?:string){
     });
 }
 
+// 保存为模板
 export function saveAsTemplate(data:any){
     return request({
         url:'/api/contract/template/saveAsTemplate',
+        method:'POST',
+        data:data
+    });
+}
+
+// 提交合同给审批
+export function submitApproval(contractId:number){
+    return request({
+        url:`/api/contract/approve/submit/${contractId}`,
+        method:'POST'
+    });
+}
+
+// 获取待审批列表
+export function getPendingList(){
+    return request({
+        url:'/api/contract/approve/pending/list',
+        method:'GET'
+    });
+}
+
+// 获取审批合同详情
+export function getApprovalContractDetail(contractId:number){
+    return request({
+        url:`/api/contract/approve/detail/${contractId}`,
+        method:'GET'
+    });
+}
+
+// 提交审批结果
+export function submitApproveResult(data:any){
+    return request({
+        url:'/api/contract/approve/result',
         method:'POST',
         data:data
     });

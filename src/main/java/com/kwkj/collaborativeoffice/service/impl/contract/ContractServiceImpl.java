@@ -6,13 +6,18 @@ import com.kwkj.collaborativeoffice.bean.dto.contract.ContractSaveDTO;
 import com.kwkj.collaborativeoffice.bean.entity.contract.ContractMain;
 import com.kwkj.collaborativeoffice.bean.vo.contract.ContractDetailVo;
 import com.kwkj.collaborativeoffice.mapper.contract.ContractMapper;
+import com.kwkj.collaborativeoffice.service.contract.ContractCollaboratorService;
 import com.kwkj.collaborativeoffice.service.contract.ContractService;
+import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ContractServiceImpl extends BaseService<ContractMapper, ContractMain> implements ContractService {
+    @Resource
+    private ContractCollaboratorService collaboratorService;
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     // 保存/更新合同草稿
@@ -22,6 +27,13 @@ public class ContractServiceImpl extends BaseService<ContractMapper, ContractMai
         BeanUtils.copyProperties(dto,contractMain);
         // 根据主键id判断是 insert 还是 update
         this.saveOrUpdate(contractMain);
+        Long contractId = contractMain.getId();
+        collaboratorService.saveCollaborators(
+                contractId,
+                dto.getCollaboratorIds(),
+                dto.getCollaboratorNames()
+        );
+
         return contractMain.getId();
     }
 
