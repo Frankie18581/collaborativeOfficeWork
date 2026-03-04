@@ -48,10 +48,9 @@ const filteredList = computed(() => {
   )
 })
 
-// ★ 关键：不跳新路由，只加 query 参数
 const handleApprove = (row: PendingContract) => {
   router.push({
-    path: '/contract/approve',          // ★ 还是同一个路由
+    path: '/contract/approve',
     query: {
       contractId: row.contractId,
       taskId: row.taskId

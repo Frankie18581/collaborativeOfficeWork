@@ -172,9 +172,7 @@ const doSubmit = async (actionValue: number) => {
       // approvalResult: result,
       comment: approveComment.comment
     });
-    // ElMessage.success(actionValue === 2 ? '审批通过' : '已驳回');
     ElMessage.success(approvalResultMap[actionValue] || '');
-    // router.back();  换成replace 回到approveList.vue
     router.replace('/contract/approve');
   } catch (e) {
     ElMessage.error('提交失败');
