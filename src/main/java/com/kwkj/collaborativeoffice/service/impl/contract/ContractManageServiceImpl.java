@@ -29,7 +29,7 @@ public class ContractManageServiceImpl extends BaseService<ContractMapper, Contr
 
     @Override
     // 根据用户ID和查询条件,获取所有“已通过”的合同
-    public PageResult<ContractManageVo> getContractList(QueryDTO query, Long userId){
+    public Page<ContractManageVo> findContractPageBySearch(QueryDTO query, Long userId){
         LambdaQueryWrapper<ContractMain> wrapper=new LambdaQueryWrapper<>();
         // 判断非空和非空白字符串
         // 模糊查询
@@ -58,13 +58,13 @@ public class ContractManageServiceImpl extends BaseService<ContractMapper, Contr
         // 分页查询
         Page<ContractMain> pageParam=buildPage(query.getCurrent(),query.getSize());
         //Page<ContractMain> entityPage=baseMapper.selectPage(pageParam,wrapper);
-        Page<ContractMain> entityPage=baseMapper.selectPage(buildPage(query.getCurrent(),query.getSize()),wrapper);
+        Page<ContractMain> entityPage= contractMapper.selectPage(buildPage(query.getCurrent(),query.getSize()),wrapper);
         Page<ContractManageVo> voPage=toTargetPage(ContractManageVo.class,entityPage);
 
         List<ContractManageVo> voList=voPage.getRecords();
 
         if(CollectionUtils.isEmpty(voList)){
-            return new PageResult<>(voList,voPage.getTotal());
+            return voPage;
         }
 
         // 状态
@@ -99,6 +99,6 @@ public class ContractManageServiceImpl extends BaseService<ContractMapper, Contr
             vo.setApprover(approverMap.get(vo.getId()));
             vo.setStatusDesc(ContractStatusEnum.getDescByCode(vo.getStatusCode()));
         }
-        return new PageResult<>(voList,voPage.getTotal());
+        return voPage;
     }
 }

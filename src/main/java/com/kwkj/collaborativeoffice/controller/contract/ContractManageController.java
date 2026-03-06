@@ -1,5 +1,6 @@
 package com.kwkj.collaborativeoffice.controller.contract;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.kwkj.collaborativeoffice.base.BaseController;
 import com.kwkj.collaborativeoffice.base.PageResult;
 import com.kwkj.collaborativeoffice.base.RespBodyObj;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/contract/search")
+@RequestMapping("/api/contract")
 public class ContractManageController extends BaseController {
     @Resource
     private ContractManageService contractManageService;
@@ -22,9 +23,9 @@ public class ContractManageController extends BaseController {
     /**
      * 根据条件查询合同
      */
-    @GetMapping
-    public RespBodyObj<PageResult<ContractManageVo>> listContracts(QueryDTO query){
-        PageResult<ContractManageVo> result=contractManageService.getContractList(query,getUserId());
+    @GetMapping("/search")
+    public RespBodyObj<Page<ContractManageVo>> findContractPageBySearch(QueryDTO query){
+        Page<ContractManageVo> result=contractManageService.findContractPageBySearch(query,getUserId());
         return RespBodyObj.ok(result);
     }
 }
