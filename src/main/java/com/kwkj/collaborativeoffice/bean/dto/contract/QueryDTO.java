@@ -1,12 +1,13 @@
 package com.kwkj.collaborativeoffice.bean.dto.contract;
 
+import com.kwkj.collaborativeoffice.base.BasePageDto;
 import lombok.Data;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
 @Data
-public class QueryDTO {
+public class QueryDTO extends BasePageDto {
     // 合同名称
     private String contractName;
     // 合同编号
@@ -29,10 +30,4 @@ public class QueryDTO {
 
     // 审核人姓名
     private String approveUserName;
-
-    // 分页参数
-    // 当前页码
-    private int pageNum=1;
-    // 每页数量
-    private int pageSize=10;
 }

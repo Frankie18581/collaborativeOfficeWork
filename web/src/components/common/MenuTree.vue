@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import {ref} from 'vue'
+import { ref,watch, nextTick } from 'vue'
 import {Document, Folder, FolderOpened} from "@element-plus/icons-vue";
 import {type MenuItem } from '@/api/menu';
 import type { PropType } from 'vue';
-import type { TreeNodeData,TreeNode } from 'element-plus';
-import { useRouter } from 'vue-router';
+import {TreeNodeData, TreeNode, ElTree} from 'element-plus';
+import { useRouter,useRoute } from 'vue-router';
 // 树节点属性映射关系
 // const props = defineProps({
 //   props: {
@@ -47,12 +47,69 @@ const props=defineProps({
 const emit = defineEmits(['node-click', 'node-select'])
 // 实例化路由器
 const router=useRouter();
+const route=useRoute();
 // 树组件引用
-const treeRef = ref(null)
+const treeRef = ref<InstanceType<typeof ElTree>| null>(null);
 
 // 跟踪选中的节点
 const selectedNode = ref<TreeNode | null>(null)
 const selectedData = ref<MenuItem | null>(null)
+
+// ===================== 递归查找节点 =====================
+function findNodeByRoutePath(nodes: MenuItem[], path: string): MenuItem | null {
+  for (const node of nodes) {
+    if (node.routePath === path) {
+      return node;
+    }
+    if (node.children?.length) {
+      const found = findNodeByRoutePath(node.children, path);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+// ===================== 监听路由变化 =====================
+watch(
+    () => route.path,
+    (newPath) => {
+      // 在菜单数据中查找与当前路由匹配的节点
+      const matchedNode = findNodeByRoutePath(props.menuData, newPath);
+      if (matchedNode) {
+        selectedData.value = matchedNode;
+        // 使用 el-tree 的 API 设置高亮
+        nextTick(() => {
+          treeRef.value?.setCurrentKey(matchedNode.id);
+        });
+      }
+    },
+    { immediate: true }  // 页面刷新时也生效
+)
+
+// ===================== 监听菜单数据变化 =====================
+// （切换系统时 menuData 会变，需要重新匹配）
+watch(
+    () => props.menuData,
+    (newData) => {
+      if (newData?.length) {
+        const matchedNode = findNodeByRoutePath(newData, route.path);
+        if (matchedNode) {
+          selectedData.value = matchedNode;
+          nextTick(() => {
+            treeRef.value?.setCurrentKey(matchedNode.id);
+          });
+        } else {
+          // 当前路由不在新菜单中，清除选中
+          selectedData.value = null;
+          selectedNode.value = null;
+          nextTick(() => {
+            treeRef.value?.setCurrentKey(undefined);
+          });
+        }
+      }
+    },
+    { deep: true }
+)
 
 /**
  * 树组件点击事件句柄方法
@@ -108,7 +165,7 @@ const handleNodeClick = (data:MenuItem, node:TreeNode) => {
                 :style="{'color': props.color, 'font-size': props.size}">
             <el-icon v-if="node.expanded" style="margin: 0 6px 0 0;" size="16"><FolderOpened/></el-icon>
             <el-icon v-else style="margin: 0 6px 0 0;" size="16"><Folder/></el-icon>
-            <small :style="{'font-size': props.size}" :class="{ 'node-selected': selectedNode === node }">
+            <small :style="{'font-size': props.size}" :class="{ 'node-selected': selectedData?.id===data.id }">
               <span>{{ node.label }}</span>
             </small>
           </span>
@@ -119,7 +176,7 @@ const handleNodeClick = (data:MenuItem, node:TreeNode) => {
               <Document/>
             </el-icon>
             <small :style="{'font-size': props.size}"
-                   :class="{ 'node-selected': selectedNode === node }">
+                   :class="{ 'node-selected': selectedData?.id===data.id }">
              <span>{{ node.label }}</span>
             </small>
           </span>

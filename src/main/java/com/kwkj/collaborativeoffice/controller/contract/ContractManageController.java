@@ -1,6 +1,7 @@
 package com.kwkj.collaborativeoffice.controller.contract;
 
 import com.kwkj.collaborativeoffice.base.BaseController;
+import com.kwkj.collaborativeoffice.base.PageResult;
 import com.kwkj.collaborativeoffice.base.RespBodyObj;
 import com.kwkj.collaborativeoffice.bean.dto.contract.QueryDTO;
 import com.kwkj.collaborativeoffice.bean.vo.contract.ContractManageVo;
@@ -22,8 +23,8 @@ public class ContractManageController extends BaseController {
      * 根据条件查询合同
      */
     @GetMapping
-    public RespBodyObj<List<ContractManageVo>> listContracts(QueryDTO query){
-        List<ContractManageVo> result=contractManageService.getPassContract(query,getUserId());
+    public RespBodyObj<PageResult<ContractManageVo>> listContracts(QueryDTO query){
+        PageResult<ContractManageVo> result=contractManageService.getContractList(query,getUserId());
         return RespBodyObj.ok(result);
     }
 }

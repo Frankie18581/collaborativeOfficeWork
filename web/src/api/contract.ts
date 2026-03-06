@@ -1,5 +1,11 @@
 import request from '@/utils/request'
 
+export interface Result<T=any>{
+    code:number;
+    msg:string;
+    data:T;
+}
+
 // 保存草稿
 export function saveDraft(data:any){
     return request({
@@ -69,4 +75,13 @@ export function submitApproveResult(data:any){
         method:'POST',
         data:data
     });
+}
+
+// 根据检索条件，获取合同内容
+export function getContractList(data:any):Promise<Result>{
+    return request({
+        url:'/api/contract/search',
+        method:'GET',
+        params:data
+    })
 }

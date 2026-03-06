@@ -13,4 +13,16 @@ public enum ContractStatusEnum {
 
     private final Integer code;
     private final String desc;
+
+    public static String getDescByCode(Integer code){
+        if(code==null){
+            return null;
+        }
+        for(ContractStatusEnum status:ContractStatusEnum.values()){
+            if(status.getCode().equals(code)){
+                return status.getDesc();
+            }
+        }
+        return null;
+    }
 }
