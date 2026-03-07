@@ -13,12 +13,12 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/contract/approve")
+@RequestMapping("/contract/approve")
 public class ContractApproveController extends BaseController {
     @Resource
     private ContractApproveService approveService;
     /**
-     * 提交合同给审批 post /api/contract/approve/submit/{contractId}
+     * 提交合同给审批 post /contract/approve/submit/{contractId}
      */
     @PostMapping("/submit/{contractId}")
     public RespBodyObj<Void> submitApproval(@PathVariable Long contractId){
@@ -28,7 +28,7 @@ public class ContractApproveController extends BaseController {
 
     /**
      * 获取待审批列表
-     * get /api/contract/approve/pending/list
+     * get /contract/approve/pending/list
      */
     @GetMapping("/pending/list")
     public RespBodyObj<List<PendingContractVo>> getPendingList(){
@@ -38,7 +38,7 @@ public class ContractApproveController extends BaseController {
 
     /**
      * 获取审批合同详情
-     * get /api/contract/approve/detail/{contractId}
+     * get /contract/approve/detail/{contractId}
      */
     @GetMapping("/detail/{contractId}")
     public RespBodyObj<ApprovalPageDetailVo> getApprovalContractDetail(@PathVariable Long contractId){
@@ -48,7 +48,7 @@ public class ContractApproveController extends BaseController {
 
     /**
      * 提交审批结果
-     * post /api/contract/approve/result
+     * post /contract/approve/result
      */
     @PostMapping("/result")
     public RespBodyObj<Void> submitApproveResult(@Validated @RequestBody ContractApproveDTO dto){

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/todo")
+@RequestMapping("/todo")
 @Slf4j
 @Validated
 public class TodoController extends BaseController {
@@ -25,7 +25,7 @@ public class TodoController extends BaseController {
     private TodoService todoService;
     /**
      * 获取待办列表
-     * GET /api/todo/list
+     * GET /todo/list
      */
     @GetMapping("/list")
     public RespBodyObj<List<TodoDetailVo>> getList() {
@@ -35,7 +35,7 @@ public class TodoController extends BaseController {
 
     /**
      * 新建待办
-     * POST /api/todo/add
+     * POST /todo/add
      */
     @PostMapping("/add")
     public RespBodyObj<Boolean> addTodo(@RequestBody @Valid TodoAddDto todoAddDto) {
@@ -45,7 +45,7 @@ public class TodoController extends BaseController {
 
     /**
      * 更新是否完成的状态
-     * PUT /api/todo/{todoId}/status
+     * PUT /todo/{todoId}/status
      */
     @PutMapping("/{todoId}/status")
     public RespBodyObj<TodoDetailVo> updateTodoStatus(@PathVariable Long todoId,

@@ -10,7 +10,7 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/contract")
+@RequestMapping("/contract")
 public class ContractController extends BaseController {
     @Resource
     private ContractService contractService;

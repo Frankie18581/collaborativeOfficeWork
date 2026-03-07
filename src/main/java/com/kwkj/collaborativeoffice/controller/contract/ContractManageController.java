@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/contract")
+@RequestMapping("/contract")
 public class ContractManageController extends BaseController {
     @Resource
     private ContractManageService contractManageService;

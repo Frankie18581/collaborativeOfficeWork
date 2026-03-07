@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/contract/template")
+@RequestMapping("/contract/template")
 @Valid
 public class ContractTemplateController extends BaseController {
     @Resource
@@ -20,7 +20,7 @@ public class ContractTemplateController extends BaseController {
 
     /**
      * 获取左侧的模板树
-     * GET /api/contract/template/userTemplates
+     * GET /contract/template/userTemplates
      * scope适用范围1-个人 2-部门 3-全司
      * keyword 搜索关键字
      */

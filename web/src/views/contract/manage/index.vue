@@ -36,7 +36,7 @@ const fetchData=async ()=>{
   try {
     const res=await getContractList(queryParams);
     if(res.code===200){
-      tableData.value=res.data.list;
+      tableData.value=res.data.records;
       total.value=res.data.total;
     }
   }catch (e){

@@ -48,8 +48,8 @@ export default defineConfig(({ command, mode }: ConfigEnv): UserConfig => {
     // 支持SPA应用的路由刷新
     //historyApiFallback: true,  修改：删除
     proxy: {
-      // 匹配所有以 /api/todo 开头的请求
-      '/api/': {
+      // 匹配所有请求
+      '^/(todo|user|sys|contract|dict)': {
         target: "http://localhost:8086", 
         changeOrigin: true,
         // rewrite: (path) => path.replace("/api", ''),

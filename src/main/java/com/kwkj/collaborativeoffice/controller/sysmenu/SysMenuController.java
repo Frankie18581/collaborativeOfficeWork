@@ -14,13 +14,13 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/system/menu")
+@RequestMapping("/system/menu")
 @Valid
 public class SysMenuController extends BaseController {
     @Resource
     private SysMenuService sysMenuService;
     /**
-     * GET /api/system/menu/userPermissions
+     * GET /system/menu/userPermissions
      */
     @GetMapping("/userPermissions")
     public RespBodyObj<List<SystemPermissionVo>> getUserFullPermissions() {

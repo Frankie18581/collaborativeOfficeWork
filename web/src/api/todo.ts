@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 获取待办列表
 export function getTodoList() {
   return request({
-    url: '/api/todo/list',
+    url: '/todo/list',
     method: 'get'
   })
 }
@@ -11,7 +11,7 @@ export function getTodoList() {
 // 新增待办
 export function addTodo(data:any) {
   return request({
-    url: '/api/todo/add',
+    url: '/todo/add',
     method: 'post',
     data: data
   })

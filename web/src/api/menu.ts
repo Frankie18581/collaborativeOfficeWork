@@ -40,8 +40,8 @@ export interface SystemItem{
 export function getUserFullPermissions():
 Promise<ApiResponse<SystemItem[]>>{
     return request({
-        // api/system/menu/userPermissions
-        url: '/api/system/menu/userPermissions',
+        // /system/menu/userPermissions
+        url: '/system/menu/userPermissions',
         method: 'get'
     })
 }
