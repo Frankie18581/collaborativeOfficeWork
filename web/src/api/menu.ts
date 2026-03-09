@@ -1,5 +1,6 @@
 import request from '@/utils/request'
 
+const BASE_URL = `${import.meta.env.VITE_APP_BASE_URL}`
 /**
  * 统一后端返回格式
  */
@@ -41,7 +42,7 @@ export function getUserFullPermissions():
 Promise<ApiResponse<SystemItem[]>>{
     return request({
         // /system/menu/userPermissions
-        url: '/system/menu/userPermissions',
+        url: BASE_URL + '/system/menu/userPermissions',
         method: 'get'
     })
 }
