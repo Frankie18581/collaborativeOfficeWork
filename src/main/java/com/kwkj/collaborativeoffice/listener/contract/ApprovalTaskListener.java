@@ -15,8 +15,14 @@ public class ApprovalTaskListener implements TaskListener {
 
     @Override
     public void notify(DelegateTask delegateTask){
-        Long contractId=(Long) delegateTask.getVariable("contractId");
-        Boolean approved=(Boolean) delegateTask.getVariable("approved");
+        Object contractIdObj=delegateTask.getVariable("contractId");
+        Object approvedObj=delegateTask.getVariable("approved");
+
+        if(contractIdObj==null){
+            return;
+        }
+        Long contractId=Long.valueOf(contractIdObj.toString());
+        Boolean approved=approvedObj!=null ? Boolean.valueOf(approvedObj.toString()):null;
 
         // 更新业务表状态
         ContractMain contract = new ContractMain();

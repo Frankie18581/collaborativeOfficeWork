@@ -54,7 +54,7 @@ public class ContractApproveServiceImpl extends BaseService<ContractApproveMappe
     @Transactional(rollbackFor = Exception.class)
     public void submitApproval(Long contractId,Long userId){
         ContractMain contract=contractMapper.selectById(contractId);
-        if(contract==null || !contract.getStatusCode().equals(ContractStatusEnum.DRAFT.getCode())){
+        if(contract==null || !ContractStatusEnum.DRAFT.getCode().equals(contract.getStatusCode())){
             throw new GlobalException("仅草稿状态的合同可提交审批");
         }
 
@@ -62,7 +62,7 @@ public class ContractApproveServiceImpl extends BaseService<ContractApproveMappe
         Map<String,Object> variables= new HashMap<>();
         variables.put("contractId",contractId);
         // 提交合同的人
-        variables.put("initiator",userId);
+        variables.put("applicant",userId);
         // todo:根据业务逻辑获取审批人 ID
         String approver=getApproverByContent(contract);
         variables.put("approver",approver);
