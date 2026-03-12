@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kwkj.collaborativeoffice.mapper.projectManage.ProjectManageTaskFollowMapper">
+
+    <select id="getUserTaskFollow" resultType="com.kwkj.collaborativeoffice.bean.vo.projectManage.ProjectManageTaskFollowVo">
+        SELECT
+        f.target_id AS targetId,
+        t.title AS title,
+        w.space_name AS belowProject
+        FROM task_user_follow f
+        LEFT JOIN project_manage_task t
+        ON f.target_id=t.id
+        LEFT JOIN workspace w
+        ON t.workspace_id=w.id
+        WHERE f.user_id=#{userId}
+        AND f.target_type='TASK'
+
+        ORDER BY f.create_time ASC
+    </select>
+
+</mapper>
