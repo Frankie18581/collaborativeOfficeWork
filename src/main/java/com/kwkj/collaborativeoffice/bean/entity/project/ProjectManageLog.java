@@ -1,4 +1,4 @@
-package com.kwkj.collaborativeoffice.bean.entity.sysLog;
+package com.kwkj.collaborativeoffice.bean.entity.project;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
@@ -9,38 +9,40 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @Data
-@TableName("sys_log")
 @EqualsAndHashCode(callSuper = true)
-public class SysOperationLog extends BaseBean {
+@TableName("project_manage_log")
+public class ProjectManageLog extends BaseBean {
+    // 主键 ID
     @TableId(type = IdType.AUTO)
     private Long id;
 
-    private String module;
+    // 工作空间 ID
+    @TableField("workspace_id")
+    private Long workspaceId;
 
-    @TableField("sub_module")
-    private String subModule;
-
-    @TableField("user_name")
-    private String userName;
-
-    // 操作类型，ADD DELETE EDIT
+    // 操作类型（0-ADD,1-EDIT,2-DELETE）
     @TableField("operation_type")
-    private String operationType;
+    private Integer operationType;
 
-    // 关联业务ID
-    @TableField("biz_id")
-    private String bizId;
-    // 业务标题
-    @TableField("biz_title")
-    private String bizTitle;
     // 内容
     @TableField("content_detail")
     private String contentDetail;
 
+    // 修改的文件分类名称，例如【需求】
+    @TableField("doc_name")
+    private String docName;
+
+    // 修改对象类型 0-文件 1-工作空间
+    @TableField("target_type")
+    private Integer targetType;
+
+    // 请求 ip
     @TableField("request_ip")
     private String requestIp;
+    // 请求 url
     @TableField("request_url")
     private String requestUrl;
+    // 响应时间
     @TableField("cost_time")
     private Integer costTime;
 }

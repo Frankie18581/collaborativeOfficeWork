@@ -18,8 +18,8 @@ public class WorkSpace extends BaseBean {
     @TableField("space_name")
     private String spaceName;
 
-    @TableField("icon_type")
-    private String iconType;
+    @TableField("icon_color")
+    private String iconColor;
 
     @TableField("member_count")
     private Integer memberCount;

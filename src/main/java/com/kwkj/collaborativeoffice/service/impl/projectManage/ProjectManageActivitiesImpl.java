@@ -2,11 +2,11 @@ package com.kwkj.collaborativeoffice.service.impl.projectManage;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.kwkj.collaborativeoffice.base.BaseService;
+import com.kwkj.collaborativeoffice.bean.entity.project.ProjectManageLog;
 import com.kwkj.collaborativeoffice.bean.entity.project.WorkSpace;
-import com.kwkj.collaborativeoffice.bean.entity.sysLog.SysOperationLog;
 import com.kwkj.collaborativeoffice.bean.vo.projectManage.ProjectManageActivitiesVo;
-import com.kwkj.collaborativeoffice.mapper.sysOperationLog.SysOperationLogMapper;
-import com.kwkj.collaborativeoffice.service.impl.sysOpLog.SysOperationLogImpl;
+import com.kwkj.collaborativeoffice.enums.projectManage.OperationType;
+import com.kwkj.collaborativeoffice.mapper.projectManage.ProjectManageLogMapper;
 import com.kwkj.collaborativeoffice.service.projectManage.ProjectManageActivitiesService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
@@ -18,22 +18,22 @@ import java.time.LocalDateTime;
 import java.util.stream.Collectors;
 
 @Service
-public class ProjectManageActivitiesImpl extends BaseService<SysOperationLogMapper, SysOperationLog> implements ProjectManageActivitiesService {
-    @Resource
-    private SysOperationLogImpl logService;
-
+public class ProjectManageActivitiesImpl extends BaseService<ProjectManageLogMapper, ProjectManageLog> implements ProjectManageActivitiesService {
     // 用来查空间详情
     @Resource
     private WorkSpaceImpl workSpaceService;
 
     @Override
     public List<ProjectManageActivitiesVo> getMyActivities(Long userId){
+        if(userId==null){
+            return new ArrayList<>();
+        }
         // 查日志表
-        List<SysOperationLog> logs=logService.list(
-                new LambdaQueryWrapper<SysOperationLog>()
-                        .eq(SysOperationLog::getCreateBy,userId)
-                        .ge(SysOperationLog::getCreateTime,LocalDateTime.now().minusMonths(1))
-                        .orderByDesc(SysOperationLog::getCreateTime)
+        List<ProjectManageLog> logs=this.list(
+                new LambdaQueryWrapper<ProjectManageLog>()
+                        .eq(ProjectManageLog::getCreateBy,userId)
+                        .ge(ProjectManageLog::getCreateTime,LocalDateTime.now().minusMonths(1))
+                        .orderByDesc(ProjectManageLog::getCreateTime)
         );
 
         if(logs.isEmpty()){
@@ -41,25 +41,14 @@ public class ProjectManageActivitiesImpl extends BaseService<SysOperationLogMapp
         }
 
         // 批量预加载数据
-        List<String> spaceIds=logs.stream().map(SysOperationLog::getBizId).filter(Objects::nonNull).distinct().toList();
-        // 取spaceName
-        Map<String,WorkSpace> spaceMap=new HashMap<>();
-        if (!spaceIds.isEmpty()) {
-            try {
-                List<Long> longIds = spaceIds.stream().map(Long::valueOf).toList();
-                List<WorkSpace> spaces = workSpaceService.listByIds(longIds);
+        List<Long> spaceIds=logs.stream().map(ProjectManageLog::getWorkspaceId).filter(Objects::nonNull).distinct().toList();
 
-//                spaceMap = spaces.stream()
-//                        .collect(Collectors.toMap(
-//                                ws -> ws.getId().toString(), // Key: ID转字符串
-//                                ws -> ws                     // Value: 对象本身
-//                        ));
-                spaces.forEach(ws ->
-                        spaceMap.put(ws.getId().toString(), ws)
-                );
-            } catch (NumberFormatException e) {
-                // 防止 bizId 中有非数字字符导致 Long.valueOf 报错
-                e.printStackTrace();
+        Map<Long,WorkSpace> spaceMap=new HashMap<>();
+        if (!spaceIds.isEmpty()) {
+            List<WorkSpace> spaces = workSpaceService.listByIds(spaceIds);
+            if (spaces != null) {
+                spaceMap.putAll(spaces.stream()
+                        .collect(Collectors.toMap(WorkSpace::getId, ws -> ws)));
             }
         }
 
@@ -68,37 +57,39 @@ public class ProjectManageActivitiesImpl extends BaseService<SysOperationLogMapp
             ProjectManageActivitiesVo vo=new ProjectManageActivitiesVo();
             vo.setTimeAgo(formatTimeAgo(log.getCreateTime()));
 
-            String spaceName="未命名空间";
-            WorkSpace ws=spaceMap.get(log.getBizId());
-            if(ws!=null){
-                spaceName=ws.getSpaceName();
-            }else {
-                spaceName=log.getBizTitle()!=null?log.getBizTitle()+"（已删除）":"已删除的空间";
+            Long wsId=log.getWorkspaceId();
+            String spaceName="未知空间";
+            if(wsId!=null && spaceMap.containsKey(wsId)){
+                spaceName=spaceMap.get(wsId).getSpaceName();
+            } else {
+                spaceName="空间不存在";
             }
             vo.setWorkSpaceName(spaceName);
 
-            String action=translateAction(log.getOperationType());
-            String targetType=log.getBizTitle(); // 例如 需求
-            String targetName=log.getContentDetail(); // 例如 医生排班首页原型图
-            if(targetName==null || targetName.isEmpty()){
-                targetName=targetType;
-                targetType="内容";
+            //String actionVerb = translateAction(log.getOperationType());
+            String actionVerb= OperationType.getDescByCode(log.getOperationType());
+            String docName = log.getDocName();
+            Integer targetType = log.getTargetType();
+            String targetTypeName;
+            if(targetType != null && targetType==1){
+                targetTypeName="工作空间";
+                if(docName==null || docName.isEmpty()){
+                    docName=spaceName;
+                }
+            }else {
+                // 否则是文档文件
+                targetTypeName="文档";
+                if(docName==null ||docName.isEmpty()){
+                    docName="未命名文件";
+                }
             }
-            vo.setActionDesc(String.format("%s了【%s】",action,targetType));
-            vo.setContentDetail(targetName);
+
+            vo.setActionDesc(String.format("%s了【%s】",actionVerb,targetTypeName));
+            vo.setContentDetail(docName);
             return vo;
         }).collect(Collectors.toList());
     }
 
-    private String translateAction(String type) {
-        if (type == null) return "操作";
-        return switch (type) {
-            case "ADD" -> "新增";
-            case "EDIT" -> "修改";
-            case "DELETE" -> "删除";
-            default -> "操作";
-        };
-    }
     public String formatTimeAgo(Date createTime){
         if (createTime == null) {
             return "";
