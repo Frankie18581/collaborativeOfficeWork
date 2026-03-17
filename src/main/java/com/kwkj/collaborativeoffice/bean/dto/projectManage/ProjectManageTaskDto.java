@@ -2,13 +2,15 @@ package com.kwkj.collaborativeoffice.bean.dto.projectManage;
 
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class ProjectManageTaskDto {
     // 项目空间
-    private Long spaceId;
+    private String spaceName;
     // 业务类型
-    private Integer taskType;
+    private List<Integer> businessType;
     // 截止时间
     // 0今天 1本周 2已过期 3其他
-    private Integer dueTimeType;
+    private List<Integer> dueTimeType;
 }

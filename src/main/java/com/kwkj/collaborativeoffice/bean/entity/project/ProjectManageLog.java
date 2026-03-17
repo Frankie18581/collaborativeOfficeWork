@@ -20,21 +20,13 @@ public class ProjectManageLog extends BaseBean {
     @TableField("workspace_id")
     private Long workspaceId;
 
-    // 操作类型（0-ADD,1-EDIT,2-DELETE）
-    @TableField("operation_type")
-    private Integer operationType;
-
     // 内容
     @TableField("content_detail")
     private String contentDetail;
 
-    // 修改的文件分类名称，例如【需求】
-    @TableField("doc_name")
-    private String docName;
-
-    // 修改对象类型 0-文件 1-工作空间
-    @TableField("target_type")
-    private Integer targetType;
+    // 业务类型 0需求 1缺陷 2任务 3看板卡片
+    @TableField("business_type")
+    private Integer businessType;
 
     // 请求 ip
     @TableField("request_ip")

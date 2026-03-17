@@ -10,37 +10,51 @@
         DATE_FORMAT(t.due_date, '%Y-%m-%d %H:%i') AS dueTime,
         t.priority
         FROM project_manage_task t
-        -- 关联空间表获取空间名称
         LEFT JOIN workspace w ON t.workspace_id = w.id
         <where>
-            -- 基础条件：当前处理人且未删除
+            <!-- 基础条件：当前处理人且未删除 -->
             t.assignee_id = #{userId}
             AND t.status = 0
 
-            -- 动态筛选：所属空间
-            <if test="query.spaceId != null">
-                AND t.workspace_id = #{query.spaceId}
+            <!-- 所属空间 -->
+            <if test="query.spaceName != null and query.spaceName != ''">
+                AND w.space_name = #{query.spaceName}
             </if>
 
-            -- 动态筛选：任务类型
-            <if test="query.taskType != null">
-                AND t.type = #{query.taskType}
+            <!-- 任务类型 -->
+            <if test="query.businessType != null and query.businessType.size() > 0">
+                AND t.type IN
+                <foreach item="type" collection="query.businessType" open="(" separator="," close=")">
+                    #{type}
+                </foreach>
             </if>
 
-            -- 时间范围筛选逻辑 --
-            <choose>
-                <when test="isExpiredSearch == true">
-                    -- 已过期：时间小于结束时间（现在），且状态不是已完成(2)
-                    AND t.due_date &lt; #{endTime}
-                    AND t.complete_status != 2
-                </when>
-                <when test="beginTime != null and endTime != null">
-                    -- 今天或本周：BETWEEN 范围查询
-                    AND t.due_date BETWEEN #{beginTime} AND #{endTime}
-                </when>
-            </choose>
+            <!-- 时间范围筛选 (修改部分) -->
+            <if test="query.dueTimeType != null and query.dueTimeType.size() > 0">
+                AND (
+                <foreach item="type" collection="query.dueTimeType" separator=" OR " open="" close="">
+                    <choose>
+                        <!-- 0: 今天到期 -->
+                        <when test="type == 0">
+                            (DATE(t.due_date) = CURDATE())
+                        </when>
+                        <!-- 1: 本周到期 -->
+                        <when test="type == 1">
+                            (YEARWEEK(t.due_date, 1) = YEARWEEK(NOW(), 1))
+                        </when>
+                        <!-- 2: 已过期 -->
+                        <when test="type == 2">
+                            (t.due_date &lt; NOW() AND t.complete_status != 2)
+                        </when>
+                        <when test="type == 3">
+                            (t.due_date &gt;= DATE_ADD(CURDATE(), INTERVAL 1 WEEK) OR (t.due_date &gt; NOW() AND YEARWEEK(t.due_date, 1) != YEARWEEK(NOW(), 1) AND DATE(t.due_date) != CURDATE()))
+                        </when>
+                    </choose>
+                </foreach>
+                )
+            </if>
         </where>
-        -- 排序规则：按优先级降序，再按截止时间升序
+        <!-- 排序规则：按优先级降序，再按截止时间升序 -->
         ORDER BY t.priority DESC, t.due_date ASC
     </select>
 

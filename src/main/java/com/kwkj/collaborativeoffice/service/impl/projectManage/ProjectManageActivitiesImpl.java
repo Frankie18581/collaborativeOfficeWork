@@ -5,7 +5,7 @@ import com.kwkj.collaborativeoffice.base.BaseService;
 import com.kwkj.collaborativeoffice.bean.entity.project.ProjectManageLog;
 import com.kwkj.collaborativeoffice.bean.entity.project.WorkSpace;
 import com.kwkj.collaborativeoffice.bean.vo.projectManage.ProjectManageActivitiesVo;
-import com.kwkj.collaborativeoffice.enums.projectManage.OperationType;
+import com.kwkj.collaborativeoffice.enums.projectManage.BusinessType;
 import com.kwkj.collaborativeoffice.mapper.projectManage.ProjectManageLogMapper;
 import com.kwkj.collaborativeoffice.service.projectManage.ProjectManageActivitiesService;
 import jakarta.annotation.Resource;
@@ -29,12 +29,11 @@ public class ProjectManageActivitiesImpl extends BaseService<ProjectManageLogMap
             return new ArrayList<>();
         }
         // 查日志表
-        List<ProjectManageLog> logs=this.list(
-                new LambdaQueryWrapper<ProjectManageLog>()
-                        .eq(ProjectManageLog::getCreateBy,userId)
-                        .ge(ProjectManageLog::getCreateTime,LocalDateTime.now().minusMonths(1))
-                        .orderByDesc(ProjectManageLog::getCreateTime)
-        );
+        LambdaQueryWrapper<ProjectManageLog> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ProjectManageLog::getCreateBy,userId)
+                .ge(ProjectManageLog::getCreateTime,LocalDateTime.now().minusMonths(1))
+                .orderByDesc(ProjectManageLog::getCreateTime);
+        List<ProjectManageLog> logs=this.list(wrapper);
 
         if(logs.isEmpty()){
             return new ArrayList<>();
@@ -66,26 +65,15 @@ public class ProjectManageActivitiesImpl extends BaseService<ProjectManageLogMap
             }
             vo.setWorkSpaceName(spaceName);
 
-            //String actionVerb = translateAction(log.getOperationType());
-            String actionVerb= OperationType.getDescByCode(log.getOperationType());
-            String docName = log.getDocName();
-            Integer targetType = log.getTargetType();
-            String targetTypeName;
-            if(targetType != null && targetType==1){
-                targetTypeName="工作空间";
-                if(docName==null || docName.isEmpty()){
-                    docName=spaceName;
-                }
-            }else {
-                // 否则是文档文件
-                targetTypeName="文档";
-                if(docName==null ||docName.isEmpty()){
-                    docName="未命名文件";
-                }
+//            //String actionVerb = translateAction(log.getOperationType());
+//            String actionVerb= OperationType.getDescByCode(log.getOperationType());
+            Integer businessType = log.getBusinessType(); // 业务类型
+            String businessName="";
+            if(businessType != null){
+                businessName = BusinessType.getDescByCode(businessType);
             }
-
-            vo.setActionDesc(String.format("%s了【%s】",actionVerb,targetTypeName));
-            vo.setContentDetail(docName);
+            vo.setBusinessAction(String.format("编辑了【%s】",businessName));
+            vo.setContentDetail(log.getContentDetail());
             return vo;
         }).collect(Collectors.toList());
     }
@@ -108,13 +96,13 @@ public class ProjectManageActivitiesImpl extends BaseService<ProjectManageLogMap
 
         if (seconds < 60) {
             // 小于1分钟：显示秒
-            return seconds == 0 ? "刚刚" : seconds + "秒前";
+            return seconds == 0 ? "刚刚" : seconds + "s前";
         } else if (minutes < 60) {
             // 1小时内：显示分钟
-            return minutes + "分钟前";
+            return minutes + "min前";
         } else if (hours < 24) {
             // 24小时内（1天内）：显示小时
-            return hours + "小时前";
+            return hours + "h前";
         } else if (weeks < 1) {
             // 超过1天，但不到1周：显示天
             return days + "天前";

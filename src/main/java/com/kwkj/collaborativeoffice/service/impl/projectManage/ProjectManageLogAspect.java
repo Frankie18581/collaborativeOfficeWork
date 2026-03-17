@@ -63,9 +63,8 @@ public class ProjectManageLogAspect {
         ExtractedData data = extractBusinessDataFromArgs(joinPoint.getArgs());
         ProjectManageLog logEntity = new ProjectManageLog();
         logEntity.setWorkspaceId(data.workspaceId);
-        logEntity.setDocName(data.docName);
-        logEntity.setTargetType(opLog.targetType());
-        logEntity.setOperationType(convertOpTypeToInt(opLog.type()));
+        logEntity.setContentDetail(data.docName);
+        logEntity.setBusinessType(opLog.businessType().getCode());
 
         logEntity.setContentDetail(null);
         logEntity.setRequestIp(request.getRemoteAddr());
@@ -94,7 +93,7 @@ public class ProjectManageLogAspect {
     }
 
     /**
-     * 通过反射从参数数组中提取workspaceId和docName
+     * 通过反射从参数数组中提取 workspaceId 和 docName
      */
     private ExtractedData extractBusinessDataFromArgs(Object[] args){
         ExtractedData data=new ExtractedData();

@@ -14,8 +14,5 @@ import java.util.List;
 public interface ProjectManageTaskMapper extends BaseDao<ProjectManageTask> {
     List<ProjectManageTaskVo> getProjectManageTask(
             @Param("query") ProjectManageTaskDto queryDto,
-            @Param("userId") Long userId,
-            @Param("beginTime")LocalDateTime beginTime,
-            @Param("ednTime") LocalDateTime endTime,
-            @Param("isExpiredSearch") Boolean isExpiredSearch);
+            @Param("userId") Long userId);
 }
