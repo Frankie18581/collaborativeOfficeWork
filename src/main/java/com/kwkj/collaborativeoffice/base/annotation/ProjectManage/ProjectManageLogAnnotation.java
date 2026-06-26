@@ -1,6 +1,6 @@
 package com.kwkj.collaborativeoffice.base.annotation.ProjectManage;
 
-import com.kwkj.collaborativeoffice.enums.projectManage.BusinessType;
+import com.kwkj.collaborativeoffice.enums.projectManage.BusinessTypeEnum;
 
 import java.lang.annotation.*;
 
@@ -8,6 +8,6 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
 public @interface ProjectManageLogAnnotation {
-    BusinessType businessType() default BusinessType.REQUIREMENT; // 默认是添加
+    BusinessTypeEnum businessType() default BusinessTypeEnum.REQUIREMENT; // 默认是添加
     // int targetType() default 0;
 }

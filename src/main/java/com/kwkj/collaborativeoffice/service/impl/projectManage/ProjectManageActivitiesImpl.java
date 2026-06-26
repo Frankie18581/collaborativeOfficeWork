@@ -5,7 +5,7 @@ import com.kwkj.collaborativeoffice.base.BaseService;
 import com.kwkj.collaborativeoffice.bean.entity.project.ProjectManageLog;
 import com.kwkj.collaborativeoffice.bean.entity.project.WorkSpace;
 import com.kwkj.collaborativeoffice.bean.vo.projectManage.ProjectManageActivitiesVo;
-import com.kwkj.collaborativeoffice.enums.projectManage.BusinessType;
+import com.kwkj.collaborativeoffice.enums.projectManage.BusinessTypeEnum;
 import com.kwkj.collaborativeoffice.mapper.projectManage.ProjectManageLogMapper;
 import com.kwkj.collaborativeoffice.service.projectManage.ProjectManageActivitiesService;
 import jakarta.annotation.Resource;
@@ -70,7 +70,7 @@ public class ProjectManageActivitiesImpl extends BaseService<ProjectManageLogMap
             Integer businessType = log.getBusinessType(); // 业务类型
             String businessName="";
             if(businessType != null){
-                businessName = BusinessType.getDescByCode(businessType);
+                businessName = BusinessTypeEnum.getDescByCode(businessType);
             }
             vo.setBusinessAction(String.format("编辑了【%s】",businessName));
             vo.setContentDetail(log.getContentDetail());

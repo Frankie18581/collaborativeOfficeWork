@@ -47,7 +47,7 @@ const allWorkspaces = ref<any[]>([]); // 所有工作空间列表
 
 // 筛选条件
 const filters = reactive({
-  spaceName:"",
+  spaceId:null as number | null,
   businessName: [] as string[],
   dueTimeType:[] as string[],
 });
@@ -102,9 +102,11 @@ const fetchTodoTasks = async ()=>{
     const transformedBusinessTypes = filters.businessName.length ? filters.businessName.map(typeStr => BUSINESS_TYPE_MAP[typeStr]) : undefined;
     const transformedTimeType = filters.dueTimeType && filters.dueTimeType.length ? filters.dueTimeType.map(typeStr => DUE_TIME_TYPE_MAP[typeStr]) : undefined;
 
-    const spaceNameParam = (filters.spaceName && filters.spaceName !== '所有项目' && filters.spaceName !== '') ? filters.spaceName : undefined;
+    //const spaceNameParam = (filters.spaceName && filters.spaceName !== '所有项目' && filters.spaceName !== '') ? filters.spaceName : undefined;
+    const spaceIdParam = filters.spaceId != null && filters.spaceId !== undefined ? filters.spaceId : undefined;
     const params = {
-      spaceName:spaceNameParam,
+      //spaceName:spaceNameParam,
+      spaceId:spaceIdParam,
       businessType:transformedBusinessTypes,
       dueTimeType: transformedTimeType
     };
@@ -246,9 +248,9 @@ onMounted(()=>{
             <h4 class="filter-title">筛选</h4>
             <div class="filter-group">
               <label class="filter-label">项目</label>
-              <select v-model="filters.spaceName" class="filter-select">
-                <option>所有项目</option>
-                <option v-for="ws in allWorkspaces" :key="ws.id" :value="ws.spaceName">{{ws.spaceName}}</option>
+              <select v-model="filters.spaceId" class="filter-select" @change="fetchTodoTasks">
+                <option :value="null">所有项目</option>
+                <option v-for="ws in allWorkspaces" :key="ws.id" :value="ws.id">{{ws.spaceName}}</option>
               </select>
             </div>
             <div class="filter-group">

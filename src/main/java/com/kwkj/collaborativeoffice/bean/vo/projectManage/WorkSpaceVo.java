@@ -6,5 +6,7 @@ import lombok.Data;
 public class WorkSpaceVo {
     // 名称
     private String spaceName;
+    // id
+    private Long id;
 
 }

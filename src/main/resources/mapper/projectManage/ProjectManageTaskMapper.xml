@@ -17,8 +17,8 @@
             AND t.status = 0
 
             <!-- 所属空间 -->
-            <if test="query.spaceName != null and query.spaceName != ''">
-                AND w.space_name = #{query.spaceName}
+            <if test="query.spaceId != null">
+                AND w.id = #{query.spaceId}
             </if>
 
             <!-- 任务类型 -->
@@ -55,7 +55,7 @@
             </if>
         </where>
         <!-- 排序规则：按优先级降序，再按截止时间升序 -->
-        ORDER BY t.priority DESC, t.due_date ASC
+        ORDER BY t.due_date ASC, t.priority DESC
     </select>
 
 </mapper>
